@@ -1,0 +1,11 @@
+{% extends 'myapp/layout.html' %}
+{% block content %}
+<h2>Your Study Tasks</h2>
+<ul>
+    {% for task in tasks %}
+        <li>{{ task }}</li>
+    {% empty %}
+        <li>No tasks yet. <a href="{% url 'myapp:add' %}">Add one!</a></li>
+    {% endfor %}
+</ul>
+{% endblock %}
